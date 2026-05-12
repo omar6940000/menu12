@@ -237,6 +237,7 @@ button { cursor: pointer; border: none; background: none; font-family: var(--fon
   align-items: center;
   justify-content: space-between;
   transition: var(--transition);
+  background-color:rgb(36, 35, 35) ;
 }
 
 #navbar.scrolled {
@@ -268,16 +269,9 @@ button { cursor: pointer; border: none; background: none; font-family: var(--fon
   align-items: center;
   gap: 36px;
   flex-direction: row-reverse;
+  color: white;
 }
 
-.nav-link {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  position: relative;
-  transition: var(--transition-fast);
-  padding: 4px 0;
-}
 
 .nav-link::after {
   content: '';
@@ -808,7 +802,6 @@ button { cursor: pointer; border: none; background: none; font-family: var(--fon
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  text-align: ;
   gap: 8px;
   padding: 10px 22px;
   border-radius: 99px;
