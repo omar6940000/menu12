@@ -126,26 +126,15 @@
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
       </a>
-      <a href="#offers" class="nav-cta">احجز طاولة</a>
+      <!-- <a href="#offers" class="nav-cta">احجز طاولة</a> -->
       <!-- Hamburger -->
-      <button class="nav-hamburger" id="nav-hamburger" aria-label="فتح القائمة" aria-expanded="false">
+      <!-- <button class="nav-hamburger" id="nav-hamburger" aria-label="فتح القائمة" aria-expanded="false"> -->
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
   <!-- Mobile Drawer -->
-  <div id="nav-drawer" class="nav-drawer" role="dialog" aria-label="قائمة التنقل">
-    <ul role="list" style="display:flex;flex-direction:column;align-items:center;gap:28px;list-style:none;">
-      <li><a href="#hero"      class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">الرئيسية</a></li>
-      <li><a href="#menu-grid" class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">القائمة</a></li>
-      <li><a href="#featured"  class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">المميزة</a></li>
-      <li><a href="#drinks"    class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">المشروبات</a></li>
-      <li><a href="#desserts"  class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">الحلويات</a></li>
-      <li><a href="#offers"    class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">العروض</a></li>
-    </ul>
-  </div>
-
 
   <!-- ============================================================
        HERO SLIDER SECTION
@@ -195,14 +184,15 @@
         @click="setCategory(cat.id)"
         role="tab"
         :aria-selected="activeCategory === cat.id"
+        data-aos="fade-up"
       >
         <!-- Category icons -->
-        <svg v-if="cat.icon==='grid'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <!-- <svg v-if="cat.icon==='grid'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         <svg v-if="cat.icon==='leaf'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
         <svg v-if="cat.icon==='fire'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
         <svg v-if="cat.icon==='bowl'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2z"/><path d="M2 12h20"/><path d="M6 22h12"/><path d="M12 12v10"/></svg>
         <svg v-if="cat.icon==='wave'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
-        <svg v-if="cat.icon==='salad'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10"/><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9z"/><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-3.19 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.4 2.4 0 0 1 .37 1.5H12z"/><path d="M7 12a2 2 0 0 0 1.5-.86"/></svg>
+        <svg v-if="cat.icon==='salad'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10"/><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9z"/><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-3.19 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.4 2.4 0 0 1 .37 1.5H12z"/><path d="M7 12a2 2 0 0 0 1.5-.86"/></svg> -->
         <span>{{ cat.label }}</span>
         <span class="cat-count">{{ cat.count }}</span>
       </button>
