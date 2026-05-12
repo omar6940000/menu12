@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="مطعم لوكس — قائمة طعام فاخرة عربية أصيلة بتجربة رقمية استثنائية" />
+  <title>مطعم لوكس | القائمة الفاخرة</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Toast style (inline for speed) -->
+  <style>
+    .lux-toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a1814;
+      color: #f7f4ef;
+      padding: 12px 28px;
+      border-radius: 99px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 9998;
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(26,24,20,0.2);
+      border: 1px solid rgba(184,151,106,0.3);
+    }
+    .lux-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+<div id="loading-screen" aria-label="جاري التحميل" role="status">
+  <div class="loading-bg-blur"></div>
+
+  <div class="loading-logo-wrap">
+    <!-- Animated SVG Logo -->
+    <svg class="loading-logo-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Outer ring -->
+      <circle class="loading-logo-ring" cx="55" cy="55" r="50" />
+      <!-- Inner decorative ring -->
+      <circle cx="55" cy="55" r="40" fill="none" stroke="rgba(184,151,106,0.15)" stroke-width="1"/>
+      <!-- Star / geometric center -->
+      <g class="loading-inner-decor" transform-origin="55 55">
+        <polygon points="55,22 60,42 80,42 64,54 70,74 55,62 40,74 46,54 30,42 50,42" fill="none" stroke="#b8976a" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+      <!-- Center dot -->
+      <circle cx="55" cy="55" r="4" fill="#b8976a" opacity="0.9"/>
+      <!-- Small decorative dots -->
+      <circle cx="55" cy="14"  r="2" fill="#b8976a" opacity="0.5"/>
+      <circle cx="55" cy="96"  r="2" fill="#b8976a" opacity="0.5"/>
+      <circle cx="14" cy="55"  r="2" fill="#b8976a" opacity="0.5"/>
+      <circle cx="96" cy="55"  r="2" fill="#b8976a" opacity="0.5"/>
+    </svg>
+
+    <h1 class="loading-title" style="color: goldenrod;">مطعم لوكس</h1>
+    <p class="loading-subtitle">LUXE RESTAURANT</p>
+  </div>
+
+  <div class="loading-bar-wrap">
+    <div class="loading-bar-fill"></div>
+  </div>
+
+  <div class="loading-dots">
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     MAIN APP (Vue.js mount point)
+     ============================================================ -->
+<div id="app" v-cloak>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav id="navbar" role="navigation" aria-label="القائمة الرئيسية">
+    <a href="#hero" class="nav-logo" aria-label="مطعم لوكس">
+      <!-- Logo SVG -->
+      <svg class="nav-logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="19" cy="19" r="18" fill="none" stroke="#b8976a" stroke-width="1.2"/>
+        <polygon points="19,7 22,15 31,15 24,20 27,28 19,23 11,28 14,20 7,15 16,15" fill="none" stroke="#b8976a" stroke-width="1.1" stroke-linejoin="round"/>
+        <circle cx="19" cy="19" r="2" fill="#b8976a"/>
+      </svg>
+      <span style="color: goldenrod;">مطعم لوكس</span>
+    </a>
+
+    <!-- Desktop Links -->
+    <ul class="nav-links" role="list">
+      <li><a href="#menu-grid"  class="nav-link">القائمة</a></li>
+      <li><a href="#featured"   class="nav-link">المميزة</a></li>
+      <li><a href="#drinks"     class="nav-link">المشروبات</a></li>
+      <li><a href="#desserts"   class="nav-link">الحلويات</a></li>
+      <li><a href="#offers"     class="nav-link">العروض</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="#search-section" class="nav-search-btn" aria-label="بحث">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </a>
+      <a href="#offers" class="nav-cta">احجز طاولة</a>
+      <!-- Hamburger -->
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="nav-drawer" class="nav-drawer" role="dialog" aria-label="قائمة التنقل">
+    <ul role="list" style="display:flex;flex-direction:column;align-items:center;gap:28px;list-style:none;">
+      <li><a href="#hero"      class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">الرئيسية</a></li>
+      <li><a href="#menu-grid" class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">القائمة</a></li>
+      <li><a href="#featured"  class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">المميزة</a></li>
+      <li><a href="#drinks"    class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">المشروبات</a></li>
+      <li><a href="#desserts"  class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">الحلويات</a></li>
+      <li><a href="#offers"    class="nav-link drawer-link" style="font-size:1.6rem;font-weight:800;">العروض</a></li>
+    </ul>
+  </div>
+
+
+  <!-- ============================================================
+       HERO SLIDER SECTION
+       ============================================================ -->
+  <!-- ============================================================
+       SEARCH BAR
+       ============================================================ -->
+  <section id="search-section" aria-label="البحث في القائمة" style="margin-top: 20%;">
+    
+    <div class="search-wrap" data-aos="fade-up">
+      <div class="search-glass">
+        <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          v-model="searchQuery"
+          type="search"
+          placeholder="ابحث عن طبقك المفضل..."
+          aria-label="البحث في القائمة"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <svg v-if="searchQuery" @click="searchQuery=''" style="cursor:pointer;color:var(--text-muted);flex-shrink:0;" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-label="مسح البحث">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </div>
+      <p class="search-results-count" aria-live="polite">{{ resultCount }}</p>
+    </div>
+  </section>
+
+  <div style="width: 100%;font-family: fantasy; font-size: 10%;text-align: center; color: var(--text-muted);">     <h1 class="loading-title">القائمة</h1>
+ </div>
+
+
+
+  <!-- ============================================================
+       CATEGORIES FILTER
+       ============================================================ -->
+  <section id="categories" aria-label="تصفية الفئات">
+    <div class="categories-scroll" role="tablist" aria-label="فئات القائمة">
+
+      <button
+        v-for="cat in categories"
+        :key="cat.id"
+        class="cat-btn"
+        :class="{ active: activeCategory === cat.id }"
+        @click="setCategory(cat.id)"
+        role="tab"
+        :aria-selected="activeCategory === cat.id"
+      >
+        <!-- Category icons -->
+        <svg v-if="cat.icon==='grid'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <svg v-if="cat.icon==='leaf'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        <svg v-if="cat.icon==='fire'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        <svg v-if="cat.icon==='bowl'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2z"/><path d="M2 12h20"/><path d="M6 22h12"/><path d="M12 12v10"/></svg>
+        <svg v-if="cat.icon==='wave'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+        <svg v-if="cat.icon==='salad'" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10"/><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9z"/><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-3.19 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.4 2.4 0 0 1 .37 1.5H12z"/><path d="M7 12a2 2 0 0 0 1.5-.86"/></svg>
+        <span>{{ cat.label }}</span>
+        <span class="cat-count">{{ cat.count }}</span>
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOD GRID SHOWCASE
+       ============================================================ -->
+  <section id="menu-grid" aria-label="قائمة الطعام">
+    <div class="food-grid">
+
+      <!-- Empty State -->
+      <div v-if="filteredItems.length === 0" class="empty-state">
+        <svg fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <h3>لا توجد نتائج</h3>
+        <p>جرّب البحث بكلمة مختلفة أو اختر فئة أخرى</p>
+      </div>
+
+      <!-- Food Cards -->
+      <article
+        v-for="(item, index) in filteredItems"
+        :key="item.id"
+        class="food-card"
+        @click="openModal(item)"
+        :data-aos="'fade-up'"
+        :data-aos-delay="(index % 2) * 80"
+        role="button"
+        :aria-label="'عرض تفاصيل ' + item.name"
+        tabindex="0"
+        @keydown.enter="openModal(item)"
+      >
+        <!-- Image -->
+        <div class="card-img">
+          <img :src="item.img" :alt="item.name" loading="lazy" />
+          <span v-if="item.badge" class="card-badge" :class="'badge-' + item.badgeType">{{ item.badge }}</span>
+          <button
+            class="card-fav"
+            :class="{ active: isFav(item.id) }"
+            @click.stop="toggleFav(item.id, $event)"
+            :aria-label="isFav(item.id) ? 'إزالة من المفضلة' : 'إضافة للمفضلة'"
+            :aria-pressed="isFav(item.id)"
+          >
+            <svg width="16" height="16" :fill="isFav(item.id) ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div class="card-body">
+          <span class="card-category">{{ categories.find(c=>c.id===item.category)?.label || '' }}</span>
+          <h3 class="card-name">{{ item.name }}</h3>
+          <p class="card-desc">{{ item.desc }}</p>
+          <div class="card-rating">
+            <div class="stars" :aria-label="'تقييم ' + item.rating + ' من ٥'">
+              <svg v-for="n in renderStars(item.rating).full"  :key="'f'+n" class="star-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg v-if="renderStars(item.rating).half" class="star-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="opacity:.55"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg v-for="n in renderStars(item.rating).empty" :key="'e'+n" class="star-icon empty" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <span class="rating-count">({{ item.reviews }})</span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer">
+          <div class="card-price">
+            <span class="price-main">{{ item.price }} ر.س</span>
+            <span class="price-unit">للطبق الواحد</span>
+          </div>
+          <button class="card-add-btn" @click.stop="addQuick(item, $event)" aria-label="إضافة إلى السلة">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            أضف
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </section><!-- /menu-grid -->
+
+
+  <!-- ============================================================
+       FEATURED MEALS SLIDER
+       ============================================================ -->
+  <section id="featured" aria-label="الأطباق المميزة">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-tag">نجوم القائمة</div>
+      <h2 class="section-title">الأطباق الأكثر طلباً</h2>
+      <p class="section-subtitle">اختيار خبراء المذاق — أطباقنا الأعلى تقييماً والأكثر شهرة بين ضيوفنا</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="swiper featured-swiper">
+      <div class="swiper-wrapper">
+        <div
+          v-for="item in featuredItems"
+          :key="'feat-'+item.id"
+          class="swiper-slide"
+        >
+          <article class="featured-card" @click="openModal(item)" role="button" :aria-label="'عرض ' + item.name" tabindex="0" @keydown.enter="openModal(item)">
+            <div class="featured-card-img">
+              <img :src="item.img" :alt="item.name" loading="lazy" />
+              <div class="featured-overlay"></div>
+            </div>
+            <span class="featured-badge">⭐ مميز</span>
+            <div class="featured-card-body">
+              <h3 class="featured-card-name">{{ item.name }}</h3>
+              <p class="featured-card-desc">{{ item.desc }}</p>
+              <div class="featured-card-footer">
+                <span class="featured-price">{{ item.price }} ر.س</span>
+                <button class="card-add-btn" @click.stop="addQuick(item,$event)" aria-label="إضافة">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  أضف
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="swiper-pagination featured-pagination" style="bottom:4px;"></div>
+    </div>
+  </section><!-- /featured -->
+
+
+  <!-- ============================================================
+       DRINKS SECTION
+       ============================================================ -->
+  <section id="drinks" aria-label="قسم المشروبات">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-tag">مشروباتنا</div>
+      <h2 class="section-title">مشروبات &amp; عصائر</h2>
+      <p class="section-subtitle">تشكيلة مميزة من العصائر الطازجة والمشروبات الساخنة والباردة لإتمام وجبتك</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="drinks-grid">
+      <article
+        v-for="(drink, index) in drinks"
+        :key="drink.id"
+        class="drink-card"
+        :data-aos="'fade-up'"
+        :data-aos-delay="(index % 2) * 70"
+      >
+        <div class="drink-img">
+          <img :src="drink.img" :alt="drink.name" loading="lazy" />
+        </div>
+        <div class="drink-info">
+          <h3 class="drink-name">{{ drink.name }}</h3>
+          <p class="drink-desc">{{ drink.desc }}</p>
+          <span class="drink-price">{{ drink.price }} ر.س</span>
+        </div>
+        <button class="card-add-btn" @click.stop="addQuick(drink,$event)" style="flex-shrink:0;" aria-label="إضافة إلى السلة">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </article>
+    </div>
+  </section><!-- /drinks -->
+
+
+  <!-- ============================================================
+       DESSERTS SECTION
+       ============================================================ -->
+  <section id="desserts" aria-label="قسم الحلويات">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-tag">حلوياتنا</div>
+      <h2 class="section-title">حلويات شرقية فاخرة</h2>
+      <p class="section-subtitle">ختام لا يُنسى — أفخر الحلويات الشرقية الأصيلة المُحضّرة بمحبة واحترافية</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="swiper desserts-swiper">
+      <div class="swiper-wrapper">
+        <div
+          v-for="dessert in desserts"
+          :key="dessert.id"
+          class="swiper-slide"
+        >
+          <article class="dessert-card">
+            <div class="dessert-img">
+              <img :src="dessert.img" :alt="dessert.name" loading="lazy" />
+            </div>
+            <div class="dessert-body">
+              <h3 class="dessert-name">{{ dessert.name }}</h3>
+              <p class="dessert-desc">{{ dessert.desc }}</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-direction:row-reverse;">
+                <span class="dessert-price">{{ dessert.price }} ر.س</span>
+                <button class="card-add-btn" @click.stop="addQuick(dessert,$event)" aria-label="إضافة">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  أضف
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="swiper-pagination desserts-pagination" style="bottom:2px;"></div>
+    </div>
+  </section><!-- /desserts -->
+
+
+  <!-- ============================================================
+       OFFERS / COMBOS SECTION
+       ============================================================ -->
+  <section id="offers" aria-label="العروض والكومبو">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-tag">عروض حصرية</div>
+      <h2 class="section-title">عروض وكومبو مميزة</h2>
+      <p class="section-subtitle">قيمة استثنائية — وفّر أكثر مع باقاتنا المميزة المصممة لتجربة عائلية لا تُنسى</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="offers-grid">
+      <article
+        v-for="offer in offers"
+        :key="offer.id"
+        class="offer-card"
+      >
+        <div class="offer-bg">
+          <img :src="offer.img" :alt="offer.name" loading="lazy" />
+        </div>
+        <div class="offer-overlay"></div>
+        <div class="offer-content">
+          <span class="offer-tag">{{ offer.tag }}</span>
+          <h3 class="offer-name">{{ offer.name }}</h3>
+          <p class="offer-desc">{{ offer.desc }}</p>
+          <div class="offer-footer">
+            <div class="offer-price-wrap">
+              <span class="offer-old-price">{{ offer.oldPrice }} ر.س</span>
+              <span class="offer-new-price">{{ offer.newPrice }} ر.س</span>
+            </div>
+            <button class="offer-cta" aria-label="اطلب العرض">اطلب الآن</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section><!-- /offers -->
+
+
+  <!-- ============================================================
+       PRODUCT MODAL
+       ============================================================ -->
+  <div
+    class="modal-overlay"
+    :class="{ open: modal.open }"
+    @click="handleOverlayClick"
+    role="dialog"
+    :aria-modal="modal.open"
+    :aria-label="modal.item ? modal.item.name : ''"
+    :aria-hidden="!modal.open"
+  >
+    <div class="modal-box" v-if="modal.item">
+
+      <!-- Image -->
+      <div class="modal-img-wrap">
+        <img :src="modal.item.img" :alt="modal.item.name" />
+        <div class="modal-img-overlay"></div>
+        <button class="modal-close" @click="closeModal" aria-label="إغلاق">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <p class="modal-category">{{ categories.find(c=>c.id===modal.item.category)?.label || '' }}</p>
+        <h2 class="modal-title">{{ modal.item.name }}</h2>
+
+        <div class="modal-rating">
+          <div class="stars">
+            <svg v-for="n in renderStars(modal.item.rating).full" :key="'mf'+n" class="star-icon" style="width:18px;height:18px;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg v-if="renderStars(modal.item.rating).half" class="star-icon" style="width:18px;height:18px;opacity:.55;" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <span style="font-size:0.9rem;font-weight:700;color:var(--text-primary);">{{ modal.item.rating }}</span>
+          <span style="font-size:0.82rem;color:var(--text-muted);">({{ modal.item.reviews }} تقييم)</span>
+        </div>
+
+        <p class="modal-desc">{{ modal.item.longDesc }}</p>
+
+        <div class="modal-tags" v-if="modal.item.tags">
+          <span v-for="tag in modal.item.tags" :key="tag" class="modal-tag">{{ tag }}</span>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-price-wrap">
+            <span class="modal-price">{{ modal.item.price }} <small style="font-size:0.9rem;font-weight:400;color:var(--text-muted);">ر.س</small></span>
+            <span class="modal-price-unit">للطبق الواحد</span>
+          </div>
+
+          <div class="modal-qty" role="group" aria-label="الكمية">
+            <button class="qty-btn" @click="decrementQty" aria-label="تقليل">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <span class="qty-num" aria-live="polite">{{ modal.qty }}</span>
+            <button class="qty-btn" @click="incrementQty" aria-label="زيادة">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+
+          <button class="modal-add-btn" @click="addToCart" aria-label="إضافة إلى السلة">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            أضف إلى السلة
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /modal-box -->
+  </div><!-- /modal-overlay -->
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer id="footer" role="contentinfo">
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div>
+        <h2 class="footer-brand-name">مطعم لوكس</h2>
+        <p class="footer-brand-desc">تجربة طعام استثنائية تجمع بين الأصالة والحداثة، حيث تلتقي نكهات الشرق العريقة بأسلوب عصري راقٍ.</p>
+        <div class="footer-socials">
+          <!-- Instagram -->
+          <a href="#" class="footer-social" aria-label="إنستغرام">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <!-- Twitter/X -->
+          <a href="#" class="footer-social" aria-label="تويتر">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <!-- Snapchat -->
+          <a href="#" class="footer-social" aria-label="سناب شات">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.5 2 6 4.5 6 8v2c0 .55-.45 1-1 1H4.5c-.28 0-.5.22-.5.5s.22.5.5.5c2 0 3 2.5 3 2.5s-2.5.5-3.5 2c0 .55.45 1 1 1 .5 0 1-.15 1.5-.35.5.85 1.5 1.35 2.5 1.35.5 0 1-.1 1.5-.3.5.2 1 .3 1.5.3 1 0 2-.5 2.5-1.35.5.2 1 .35 1.5.35.55 0 1-.45 1-1-1-1.5-3.5-2-3.5-2s1-2.5 3-2.5c.28 0 .5-.22.5-.5s-.22-.5-.5-.5H19c-.55 0-1-.45-1-1V8c0-3.5-2.5-6-6-6z"/></svg>
+          </a>
+          <!-- WhatsApp -->
+          <a href="#" class="footer-social" aria-label="واتساب">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h3 class="footer-col-title">القائمة</h3>
+        <ul class="footer-links">
+          <li><a href="#menu-grid" class="footer-link">مقبلات</a></li>
+          <li><a href="#menu-grid" class="footer-link">مشويات</a></li>
+          <li><a href="#menu-grid" class="footer-link">أطباق أرز</a></li>
+          <li><a href="#menu-grid" class="footer-link">مأكولات بحرية</a></li>
+          <li><a href="#drinks"   class="footer-link">مشروبات</a></li>
+          <li><a href="#desserts" class="footer-link">حلويات</a></li>
+        </ul>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <h3 class="footer-col-title">معلومات</h3>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link">عن المطعم</a></li>
+          <li><a href="#" class="footer-link">تواصل معنا</a></li>
+          <li><a href="#offers" class="footer-link">العروض</a></li>
+          <li><a href="#" class="footer-link">احجز طاولة</a></li>
+          <li><a href="#" class="footer-link">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>جميع الحقوق محفوظة &copy; ٢٠٢٥ <span class="footer-gold">مطعم لوكس</span></p>
+      <p>صُنع بـ <span class="footer-gold">♥</span> للذواقة العرب</p>
+    </div>
+  </footer>
+
+</div><!-- /app -->
+
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<!-- Vue.js -->
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- App JS -->
+<script src="app.js"></script>
+
+</body>
+</html>
