@@ -797,14 +797,18 @@ button { cursor: pointer; border: none; background: none; font-family: var(--fon
   padding-bottom: 8px;
   scrollbar-width: none;
   flex-direction: row-reverse;
-}
+  /* border: solid red; */
 
+  justify-content: center; /* توسيط أفقي */
+  align-items: center;     /* توسيط عمودي */
+}
 .categories-scroll::-webkit-scrollbar { display: none; }
 
 .cat-btn {
   flex-shrink: 0;
   display: flex;
   align-items: center;
+  text-align: ;
   gap: 8px;
   padding: 10px 22px;
   border-radius: 99px;
